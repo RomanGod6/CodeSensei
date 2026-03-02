@@ -13,6 +13,7 @@ import { StuckDetector } from './context/StuckDetector';
 import { IntentDetector } from './context/IntentDetector';
 import { ProgressTracker } from './progress/ProgressTracker';
 import { Logger } from './utils/Logger';
+import { LanguageDetector } from './utils/LanguageDetector';
 import { Hint } from './types';
 
 let statusBar: StatusBarManager;
@@ -37,13 +38,13 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   // Initialize provider
   const provider = await ProviderFactory.create(secrets);
 
-  // Initialize components
-  analysisEngine = new AnalysisEngine(provider, storage);
+  // Initialize components (shared IntentDetector injected into AnalysisEngine)
+  intentDetector = new IntentDetector();
+  analysisEngine = new AnalysisEngine(provider, storage, intentDetector);
   triggerManager = new TriggerManager();
   hintDecorator = new HintDecorator();
   statusBar = new StatusBarManager();
   stuckDetector = new StuckDetector();
-  intentDetector = new IntentDetector();
   progressTracker = new ProgressTracker(storage);
   codeLensProvider = new SenseiCodeLensProvider(hintDecorator);
 
@@ -330,7 +331,7 @@ function registerCommands(
       if (args?.conceptId) {
         const editor = vscode.window.activeTextEditor;
         const language = args.language === 'auto' && editor
-          ? editor.document.languageId
+          ? LanguageDetector.detect(editor.document)
           : args.language;
 
         const xp = await progressTracker.markUnderstood(language, args.conceptId);

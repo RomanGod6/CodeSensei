@@ -90,12 +90,12 @@ export class HintDecorator implements vscode.Disposable {
     });
   }
 
-  private getColor(severity: Hint['severity']): string {
+  private getColor(severity: Hint['severity']): string | vscode.ThemeColor {
     switch (severity) {
       case 'warning':
-        return new vscode.ThemeColor('editorWarning.foreground').toString();
+        return new vscode.ThemeColor('editorWarning.foreground');
       case 'suggestion':
-        return new vscode.ThemeColor('editorInfo.foreground').toString();
+        return new vscode.ThemeColor('editorInfo.foreground');
       case 'info':
       default:
         return '#888888';

@@ -8,7 +8,11 @@ const CONTEXT_WINDOW = 20; // lines above and below
 
 export class ContextCollector {
   private diffExtractor = new DiffExtractor();
-  private intentDetector = new IntentDetector();
+  private intentDetector: IntentDetector;
+
+  constructor(intentDetector?: IntentDetector) {
+    this.intentDetector = intentDetector || new IntentDetector();
+  }
 
   async collect(event: TriggerEvent): Promise<CodeContext> {
     const document = event.document;

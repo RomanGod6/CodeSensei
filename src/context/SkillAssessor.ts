@@ -20,7 +20,7 @@ export class SkillAssessor {
     // Variable naming analysis
     const varPattern = this.getVariablePattern(language);
     if (varPattern) {
-      const vars = content.match(varPattern) || [];
+      const vars = [...content.matchAll(varPattern)].map(m => m[1]).filter(Boolean);
       for (const v of vars) {
         totalSignals++;
         if (v.match(/^[a-z]$|^temp$|^data$|^x$|^i$/)) {
@@ -80,11 +80,11 @@ export class SkillAssessor {
       totalSignals += 2;
     }
 
-    // File length as a signal
-    if (lines.length > 200) {
-      intermediateScore++;
-    } else if (lines.length > 500) {
+    // File length as a signal (check larger threshold first)
+    if (lines.length > 500) {
       advancedScore++;
+    } else if (lines.length > 200) {
+      intermediateScore++;
     }
     totalSignals++;
 

@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { AIProvider, AnalysisResult, CodeContext, TriggerEvent, SkillLevel } from '../types';
 import { ContextCollector } from '../context/ContextCollector';
+import { IntentDetector } from '../context/IntentDetector';
 import { SkillAssessor } from '../context/SkillAssessor';
 import { StorageManager } from '../storage/StorageManager';
 import { LessonDeduplicator } from './LessonDeduplicator';
@@ -14,7 +15,7 @@ import { getIntentPrompt, getContextTemplate } from '../prompts/IntentPrompts';
 import { Logger } from '../utils/Logger';
 
 export class AnalysisEngine implements vscode.Disposable {
-  private contextCollector = new ContextCollector();
+  private contextCollector: ContextCollector;
   private skillAssessor = new SkillAssessor();
   private deduplicator: LessonDeduplicator;
   private rateLimiter: RateLimiter;
@@ -25,7 +26,9 @@ export class AnalysisEngine implements vscode.Disposable {
   constructor(
     private provider: AIProvider | null,
     private storage: StorageManager,
+    intentDetector?: IntentDetector,
   ) {
+    this.contextCollector = new ContextCollector(intentDetector);
     this.deduplicator = new LessonDeduplicator(storage);
     this.rateLimiter = new RateLimiter();
     this.hintQueue = new HintQueue();
@@ -76,7 +79,7 @@ export class AnalysisEngine implements vscode.Disposable {
             },
             tokensUsed: 0,
           };
-          this.hintQueue.add(result.hints);
+          this.hintQueue.add(result.hints, event.document.uri.toString());
           return result;
         }
 
@@ -111,10 +114,9 @@ export class AnalysisEngine implements vscode.Disposable {
       // Merge with local hints
       response.hints = [...newLocalHints, ...response.hints].slice(0, 3);
 
-      // Record hints
+      // Record hints for deduplication (progress tracking is handled by ProgressTracker)
       for (const hint of response.hints) {
         this.deduplicator.record(context.language, hint.conceptId);
-        await this.storage.recordConceptSeen(context.language, hint.conceptId, hint.category);
       }
 
       // Update skill level if the AI assessed it
@@ -126,7 +128,7 @@ export class AnalysisEngine implements vscode.Disposable {
         );
       }
 
-      this.hintQueue.add(response.hints);
+      this.hintQueue.add(response.hints, event.document.uri.toString());
 
       Logger.info(
         `Analysis complete: ${response.hints.length} hints, ${response.tokensUsed} tokens`

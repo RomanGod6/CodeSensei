@@ -21,8 +21,9 @@ export class SenseiHoverProvider implements vscode.HoverProvider {
     const contents: vscode.MarkdownString[] = [];
 
     for (const hint of lineHints) {
+      // Main content is untrusted to prevent command injection from AI responses
       const md = new vscode.MarkdownString();
-      md.isTrusted = true;
+      md.isTrusted = false;
       md.supportThemeIcons = true;
 
       const icon = CATEGORY_ICONS[hint.category];
@@ -44,14 +45,18 @@ export class SenseiHoverProvider implements vscode.HoverProvider {
         md.appendMarkdown(`*Related: ${hint.relatedConcepts.join(', ')}*\n\n`);
       }
 
-      // Action links
-      md.appendMarkdown(`---\n\n`);
-      md.appendMarkdown(
+      contents.push(md);
+
+      // Action links use a separate trusted MarkdownString with an explicit allowlist
+      const actions = new vscode.MarkdownString();
+      actions.isTrusted = { enabledCommands: ['codeSensei.dismissHint', 'codeSensei.muteCategory'] };
+      actions.appendMarkdown(`---\n\n`);
+      actions.appendMarkdown(
         `[Got it](command:codeSensei.dismissHint?${encodeURIComponent(JSON.stringify({ conceptId: hint.conceptId, language: 'auto' }))}) | ` +
         `[Don't show this type](command:codeSensei.muteCategory?${encodeURIComponent(JSON.stringify({ category: hint.category }))})`
       );
 
-      contents.push(md);
+      contents.push(actions);
     }
 
     return new vscode.Hover(contents);
