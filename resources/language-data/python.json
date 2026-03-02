@@ -1,0 +1,473 @@
+{
+  "language": "python",
+  "concepts": {
+    "python.variables": {
+      "name": "Variables & Assignment",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "description": "Storing values in named variables",
+      "xpValue": 5
+    },
+    "python.data_types": {
+      "name": "Data Types",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["python.variables"],
+      "description": "int, float, str, bool and type conversion",
+      "xpValue": 5
+    },
+    "python.strings": {
+      "name": "String Operations",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["python.data_types"],
+      "description": "String methods, formatting, and f-strings",
+      "xpValue": 10
+    },
+    "python.f_strings": {
+      "name": "F-Strings",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["python.strings"],
+      "description": "Formatted string literals for clean string interpolation",
+      "xpValue": 10
+    },
+    "python.for_loop": {
+      "name": "For Loops",
+      "cluster": "control_flow",
+      "difficulty": "beginner",
+      "prerequisites": ["python.variables"],
+      "description": "Iterating over sequences with for loops",
+      "xpValue": 5
+    },
+    "python.while_loop": {
+      "name": "While Loops",
+      "cluster": "control_flow",
+      "difficulty": "beginner",
+      "prerequisites": ["python.variables"],
+      "description": "Looping with conditions",
+      "xpValue": 5
+    },
+    "python.conditionals": {
+      "name": "If/Elif/Else",
+      "cluster": "control_flow",
+      "difficulty": "beginner",
+      "prerequisites": ["python.variables"],
+      "description": "Conditional branching",
+      "xpValue": 5
+    },
+    "python.match_statement": {
+      "name": "Match Statement",
+      "cluster": "control_flow",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.conditionals"],
+      "description": "Structural pattern matching (Python 3.10+)",
+      "xpValue": 15
+    },
+    "python.lists": {
+      "name": "Lists",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["python.variables"],
+      "description": "Ordered mutable sequences",
+      "xpValue": 5
+    },
+    "python.tuples": {
+      "name": "Tuples",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["python.lists"],
+      "description": "Immutable sequences for fixed collections",
+      "xpValue": 10
+    },
+    "python.dicts": {
+      "name": "Dictionaries",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["python.variables"],
+      "description": "Key-value mappings with O(1) lookup",
+      "xpValue": 10
+    },
+    "python.sets": {
+      "name": "Sets",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["python.lists"],
+      "description": "Unordered unique collections with fast membership tests",
+      "xpValue": 10
+    },
+    "python.list_comprehension": {
+      "name": "List Comprehension",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["python.for_loop", "python.lists"],
+      "description": "Compact syntax for creating lists from iterables",
+      "xpValue": 10
+    },
+    "python.dict_comprehension": {
+      "name": "Dict Comprehension",
+      "cluster": "data_structures",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.list_comprehension", "python.dicts"],
+      "description": "Creating dictionaries with comprehension syntax",
+      "xpValue": 15
+    },
+    "python.defaultdict": {
+      "name": "DefaultDict",
+      "cluster": "data_structures",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.dicts"],
+      "description": "Dictionaries with automatic default values",
+      "xpValue": 15
+    },
+    "python.counter": {
+      "name": "Counter",
+      "cluster": "data_structures",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.dicts"],
+      "description": "Counting occurrences with collections.Counter",
+      "xpValue": 15
+    },
+    "python.namedtuple": {
+      "name": "Named Tuples",
+      "cluster": "data_structures",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.tuples"],
+      "description": "Tuples with named fields for clarity",
+      "xpValue": 15
+    },
+    "python.functions": {
+      "name": "Functions",
+      "cluster": "functions",
+      "difficulty": "beginner",
+      "prerequisites": ["python.variables"],
+      "description": "Defining and calling reusable functions",
+      "xpValue": 5
+    },
+    "python.args_kwargs": {
+      "name": "*args and **kwargs",
+      "cluster": "functions",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.functions"],
+      "description": "Variable-length argument lists",
+      "xpValue": 15
+    },
+    "python.lambda": {
+      "name": "Lambda Functions",
+      "cluster": "functions",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.functions"],
+      "description": "Anonymous inline functions",
+      "xpValue": 10
+    },
+    "python.closures": {
+      "name": "Closures",
+      "cluster": "functions",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.functions", "python.lambda"],
+      "description": "Functions that capture variables from enclosing scope",
+      "xpValue": 20
+    },
+    "python.decorators": {
+      "name": "Decorators",
+      "cluster": "functions",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.closures"],
+      "description": "Functions that modify other functions",
+      "xpValue": 20
+    },
+    "python.mutable_default_args": {
+      "name": "Mutable Default Arguments",
+      "cluster": "functions",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.functions", "python.lists"],
+      "description": "The gotcha of using lists/dicts as default parameters",
+      "xpValue": 15
+    },
+    "python.classes": {
+      "name": "Classes",
+      "cluster": "oop",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.functions"],
+      "description": "Object-oriented programming with classes",
+      "xpValue": 15
+    },
+    "python.inheritance": {
+      "name": "Inheritance",
+      "cluster": "oop",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.classes"],
+      "description": "Extending classes and method resolution order",
+      "xpValue": 15
+    },
+    "python.dunder_methods": {
+      "name": "Dunder Methods",
+      "cluster": "oop",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.classes"],
+      "description": "Special methods like __init__, __repr__, __eq__",
+      "xpValue": 20
+    },
+    "python.dataclasses": {
+      "name": "Dataclasses",
+      "cluster": "oop",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.classes"],
+      "description": "Auto-generated class boilerplate with @dataclass",
+      "xpValue": 15
+    },
+    "python.properties": {
+      "name": "Properties",
+      "cluster": "oop",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.classes", "python.decorators"],
+      "description": "Managed attributes with @property",
+      "xpValue": 15
+    },
+    "python.abstract_classes": {
+      "name": "Abstract Base Classes",
+      "cluster": "oop",
+      "difficulty": "advanced",
+      "prerequisites": ["python.inheritance"],
+      "description": "Defining interfaces with abc.ABC",
+      "xpValue": 20
+    },
+    "python.iterators": {
+      "name": "Iterators",
+      "cluster": "functional",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.for_loop", "python.dunder_methods"],
+      "description": "The iterator protocol (__iter__ and __next__)",
+      "xpValue": 15
+    },
+    "python.generators": {
+      "name": "Generators",
+      "cluster": "functional",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.iterators", "python.functions"],
+      "description": "Lazy evaluation with yield",
+      "xpValue": 20
+    },
+    "python.generator_expression": {
+      "name": "Generator Expressions",
+      "cluster": "functional",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.list_comprehension", "python.generators"],
+      "description": "Memory-efficient lazy evaluation of sequences",
+      "xpValue": 20
+    },
+    "python.map_filter": {
+      "name": "Map, Filter, Reduce",
+      "cluster": "functional",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.lambda", "python.lists"],
+      "description": "Functional programming primitives",
+      "xpValue": 15
+    },
+    "python.itertools": {
+      "name": "Itertools",
+      "cluster": "functional",
+      "difficulty": "advanced",
+      "prerequisites": ["python.iterators", "python.generators"],
+      "description": "Efficient iteration utilities from the standard library",
+      "xpValue": 20
+    },
+    "python.try_except": {
+      "name": "Try/Except",
+      "cluster": "error_handling",
+      "difficulty": "beginner",
+      "prerequisites": ["python.functions"],
+      "description": "Basic exception handling",
+      "xpValue": 10
+    },
+    "python.bare_except": {
+      "name": "Specific Exceptions",
+      "cluster": "error_handling",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.try_except"],
+      "description": "Why bare except is dangerous and how to catch specific errors",
+      "xpValue": 10
+    },
+    "python.custom_exceptions": {
+      "name": "Custom Exceptions",
+      "cluster": "error_handling",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.try_except", "python.classes"],
+      "description": "Creating meaningful exception types for your application",
+      "xpValue": 15
+    },
+    "python.context_manager": {
+      "name": "Context Managers",
+      "cluster": "error_handling",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.try_except"],
+      "description": "Resource management with 'with' statements",
+      "xpValue": 15
+    },
+    "python.async_await": {
+      "name": "Async/Await",
+      "cluster": "async",
+      "difficulty": "advanced",
+      "prerequisites": ["python.functions", "python.generators"],
+      "description": "Asynchronous programming with asyncio",
+      "xpValue": 25
+    },
+    "python.asyncio_tasks": {
+      "name": "Asyncio Tasks",
+      "cluster": "async",
+      "difficulty": "advanced",
+      "prerequisites": ["python.async_await"],
+      "description": "Running concurrent coroutines with tasks and gather",
+      "xpValue": 25
+    },
+    "python.string_join": {
+      "name": "String Join",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["python.strings", "python.lists"],
+      "description": "Efficient string concatenation with join()",
+      "xpValue": 10
+    },
+    "python.isinstance_vs_type": {
+      "name": "isinstance vs type()",
+      "cluster": "basics",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.data_types", "python.classes"],
+      "description": "Proper type checking that respects inheritance",
+      "xpValue": 10
+    },
+    "python.type_hints": {
+      "name": "Type Hints",
+      "cluster": "typing",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.functions"],
+      "description": "Adding type annotations for better code clarity",
+      "xpValue": 15
+    },
+    "python.generic_types": {
+      "name": "Generic Types",
+      "cluster": "typing",
+      "difficulty": "advanced",
+      "prerequisites": ["python.type_hints", "python.classes"],
+      "description": "Parameterized types with TypeVar and Generic",
+      "xpValue": 20
+    },
+    "python.pathlib": {
+      "name": "Pathlib",
+      "cluster": "stdlib",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.strings"],
+      "description": "Modern file path handling with pathlib.Path",
+      "xpValue": 10
+    },
+    "python.enumerate": {
+      "name": "Enumerate",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["python.for_loop"],
+      "description": "Getting index and value in loops",
+      "xpValue": 5
+    },
+    "python.zip": {
+      "name": "Zip",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["python.for_loop", "python.tuples"],
+      "description": "Iterating over multiple sequences in parallel",
+      "xpValue": 10
+    },
+    "python.unpacking": {
+      "name": "Unpacking",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["python.tuples"],
+      "description": "Destructuring assignments and * unpacking",
+      "xpValue": 10
+    },
+    "python.walrus_operator": {
+      "name": "Walrus Operator",
+      "cluster": "basics",
+      "difficulty": "intermediate",
+      "prerequisites": ["python.conditionals"],
+      "description": "Assignment expressions with := (Python 3.8+)",
+      "xpValue": 15
+    },
+    "python.slots": {
+      "name": "__slots__",
+      "cluster": "oop",
+      "difficulty": "advanced",
+      "prerequisites": ["python.classes"],
+      "description": "Memory optimization for classes with fixed attributes",
+      "xpValue": 20
+    },
+    "python.descriptors": {
+      "name": "Descriptors",
+      "cluster": "oop",
+      "difficulty": "advanced",
+      "prerequisites": ["python.properties", "python.dunder_methods"],
+      "description": "The protocol behind properties and attribute access",
+      "xpValue": 25
+    },
+    "python.metaclasses": {
+      "name": "Metaclasses",
+      "cluster": "oop",
+      "difficulty": "advanced",
+      "prerequisites": ["python.classes", "python.decorators"],
+      "description": "Classes that create classes",
+      "xpValue": 25
+    }
+  },
+  "clusters": {
+    "basics": {
+      "name": "Python Basics",
+      "order": 1,
+      "concepts": ["python.variables", "python.data_types", "python.strings", "python.f_strings", "python.enumerate", "python.zip", "python.unpacking", "python.walrus_operator", "python.isinstance_vs_type"]
+    },
+    "control_flow": {
+      "name": "Control Flow",
+      "order": 2,
+      "concepts": ["python.conditionals", "python.for_loop", "python.while_loop", "python.match_statement"]
+    },
+    "data_structures": {
+      "name": "Data Structures",
+      "order": 3,
+      "concepts": ["python.lists", "python.tuples", "python.dicts", "python.sets", "python.list_comprehension", "python.dict_comprehension", "python.defaultdict", "python.counter", "python.namedtuple", "python.string_join"]
+    },
+    "functions": {
+      "name": "Functions",
+      "order": 4,
+      "concepts": ["python.functions", "python.args_kwargs", "python.lambda", "python.closures", "python.decorators", "python.mutable_default_args"]
+    },
+    "oop": {
+      "name": "Object-Oriented Programming",
+      "order": 5,
+      "concepts": ["python.classes", "python.inheritance", "python.dunder_methods", "python.dataclasses", "python.properties", "python.abstract_classes", "python.slots", "python.descriptors", "python.metaclasses"]
+    },
+    "functional": {
+      "name": "Functional Programming",
+      "order": 6,
+      "concepts": ["python.iterators", "python.generators", "python.generator_expression", "python.map_filter", "python.itertools"]
+    },
+    "error_handling": {
+      "name": "Error Handling",
+      "order": 7,
+      "concepts": ["python.try_except", "python.bare_except", "python.custom_exceptions", "python.context_manager"]
+    },
+    "async": {
+      "name": "Async Programming",
+      "order": 8,
+      "concepts": ["python.async_await", "python.asyncio_tasks"]
+    },
+    "typing": {
+      "name": "Type System",
+      "order": 9,
+      "concepts": ["python.type_hints", "python.generic_types"]
+    },
+    "stdlib": {
+      "name": "Standard Library",
+      "order": 10,
+      "concepts": ["python.pathlib"]
+    }
+  }
+}
