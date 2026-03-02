@@ -1,0 +1,364 @@
+{
+  "language": "go",
+  "concepts": {
+    "go.variables": {
+      "name": "Variables & Declarations",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "description": "var, :=, and zero values",
+      "xpValue": 5
+    },
+    "go.types": {
+      "name": "Basic Types",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["go.variables"],
+      "description": "int, string, bool, float64 and type conversions",
+      "xpValue": 5
+    },
+    "go.constants": {
+      "name": "Constants & Iota",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["go.variables"],
+      "description": "const declarations and iota for enumerations",
+      "xpValue": 10
+    },
+    "go.pointers": {
+      "name": "Pointers",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["go.variables"],
+      "description": "Pointer types, & and * operators",
+      "xpValue": 15
+    },
+    "go.functions": {
+      "name": "Functions",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["go.variables"],
+      "description": "Function declarations, multiple return values",
+      "xpValue": 5
+    },
+    "go.multiple_returns": {
+      "name": "Multiple Return Values",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["go.functions"],
+      "description": "Returning multiple values from functions",
+      "xpValue": 10
+    },
+    "go.named_returns": {
+      "name": "Named Return Values",
+      "cluster": "basics",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.multiple_returns"],
+      "description": "Named return parameters and naked returns",
+      "xpValue": 10
+    },
+    "go.slices": {
+      "name": "Slices",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["go.variables"],
+      "description": "Dynamic arrays with length and capacity",
+      "xpValue": 10
+    },
+    "go.maps": {
+      "name": "Maps",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["go.variables"],
+      "description": "Key-value hash maps",
+      "xpValue": 10
+    },
+    "go.structs": {
+      "name": "Structs",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["go.types"],
+      "description": "Composite types for grouping data",
+      "xpValue": 10
+    },
+    "go.slice_gotchas": {
+      "name": "Slice Gotchas",
+      "cluster": "data_structures",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.slices"],
+      "description": "Append behavior, shared backing arrays, and capacity",
+      "xpValue": 20
+    },
+    "go.struct_embedding": {
+      "name": "Struct Embedding",
+      "cluster": "data_structures",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.structs"],
+      "description": "Composition through embedding structs",
+      "xpValue": 15
+    },
+    "go.error_handling_basics": {
+      "name": "Error Handling Basics",
+      "cluster": "errors",
+      "difficulty": "beginner",
+      "prerequisites": ["go.functions", "go.multiple_returns"],
+      "description": "The error interface and if err != nil pattern",
+      "xpValue": 10
+    },
+    "go.error_wrapping": {
+      "name": "Error Wrapping",
+      "cluster": "errors",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.error_handling_basics"],
+      "description": "Adding context with fmt.Errorf and %w",
+      "xpValue": 15
+    },
+    "go.sentinel_errors": {
+      "name": "Sentinel Errors",
+      "cluster": "errors",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.error_handling_basics"],
+      "description": "Package-level error values for comparison",
+      "xpValue": 15
+    },
+    "go.custom_errors": {
+      "name": "Custom Error Types",
+      "cluster": "errors",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.error_wrapping", "go.interfaces"],
+      "description": "Implementing the error interface with custom types",
+      "xpValue": 20
+    },
+    "go.errors_is_as": {
+      "name": "errors.Is and errors.As",
+      "cluster": "errors",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.error_wrapping"],
+      "description": "Inspecting error chains",
+      "xpValue": 15
+    },
+    "go.panic_vs_error": {
+      "name": "Panic vs Error",
+      "cluster": "errors",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.error_handling_basics"],
+      "description": "When to panic and when to return errors",
+      "xpValue": 15
+    },
+    "go.interfaces": {
+      "name": "Interfaces",
+      "cluster": "interfaces",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.structs", "go.functions"],
+      "description": "Implicit interface satisfaction",
+      "xpValue": 15
+    },
+    "go.empty_interface": {
+      "name": "Empty Interface",
+      "cluster": "interfaces",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.interfaces"],
+      "description": "interface{} / any and type assertions",
+      "xpValue": 15
+    },
+    "go.interface_composition": {
+      "name": "Interface Composition",
+      "cluster": "interfaces",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.interfaces"],
+      "description": "Combining small interfaces into larger ones",
+      "xpValue": 15
+    },
+    "go.type_assertions": {
+      "name": "Type Assertions & Switches",
+      "cluster": "interfaces",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.interfaces"],
+      "description": "Runtime type checking with type switches",
+      "xpValue": 15
+    },
+    "go.goroutines": {
+      "name": "Goroutines",
+      "cluster": "concurrency",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.functions"],
+      "description": "Lightweight concurrent execution with go keyword",
+      "xpValue": 15
+    },
+    "go.channels": {
+      "name": "Channels",
+      "cluster": "concurrency",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.goroutines"],
+      "description": "Communication between goroutines",
+      "xpValue": 20
+    },
+    "go.select": {
+      "name": "Select Statement",
+      "cluster": "concurrency",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.channels"],
+      "description": "Multiplexing channel operations",
+      "xpValue": 20
+    },
+    "go.waitgroup": {
+      "name": "WaitGroups",
+      "cluster": "concurrency",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.goroutines"],
+      "description": "Waiting for groups of goroutines to finish",
+      "xpValue": 15
+    },
+    "go.mutex": {
+      "name": "Mutex",
+      "cluster": "concurrency",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.goroutines"],
+      "description": "Mutual exclusion for shared state",
+      "xpValue": 20
+    },
+    "go.context": {
+      "name": "Context",
+      "cluster": "concurrency",
+      "difficulty": "advanced",
+      "prerequisites": ["go.goroutines", "go.channels"],
+      "description": "Cancellation, timeouts, and request-scoped values",
+      "xpValue": 25
+    },
+    "go.deadlock_patterns": {
+      "name": "Deadlock Patterns",
+      "cluster": "concurrency",
+      "difficulty": "advanced",
+      "prerequisites": ["go.channels", "go.mutex"],
+      "description": "Common deadlock scenarios and how to avoid them",
+      "xpValue": 25
+    },
+    "go.packages": {
+      "name": "Packages",
+      "cluster": "packages",
+      "difficulty": "beginner",
+      "prerequisites": ["go.functions"],
+      "description": "Organizing code into packages",
+      "xpValue": 10
+    },
+    "go.exports": {
+      "name": "Exported vs Unexported",
+      "cluster": "packages",
+      "difficulty": "beginner",
+      "prerequisites": ["go.packages"],
+      "description": "Capitalization-based visibility in Go",
+      "xpValue": 10
+    },
+    "go.init_function": {
+      "name": "Init Function",
+      "cluster": "packages",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.packages"],
+      "description": "Package initialization with init()",
+      "xpValue": 15
+    },
+    "go.modules": {
+      "name": "Go Modules",
+      "cluster": "packages",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.packages"],
+      "description": "Dependency management with go.mod",
+      "xpValue": 15
+    },
+    "go.defer": {
+      "name": "Defer",
+      "cluster": "control_flow",
+      "difficulty": "beginner",
+      "prerequisites": ["go.functions"],
+      "description": "Deferred function calls for cleanup",
+      "xpValue": 10
+    },
+    "go.methods": {
+      "name": "Methods",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["go.structs", "go.functions"],
+      "description": "Functions with receiver arguments",
+      "xpValue": 10
+    },
+    "go.value_vs_pointer_receiver": {
+      "name": "Value vs Pointer Receivers",
+      "cluster": "basics",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.methods", "go.pointers"],
+      "description": "When to use pointer vs value receivers on methods",
+      "xpValue": 15
+    },
+    "go.testing": {
+      "name": "Testing Basics",
+      "cluster": "testing",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.functions", "go.packages"],
+      "description": "Writing tests with the testing package",
+      "xpValue": 15
+    },
+    "go.table_tests": {
+      "name": "Table-Driven Tests",
+      "cluster": "testing",
+      "difficulty": "intermediate",
+      "prerequisites": ["go.testing", "go.slices", "go.structs"],
+      "description": "Idiomatic test organization with test tables",
+      "xpValue": 15
+    },
+    "go.generics": {
+      "name": "Generics",
+      "cluster": "advanced",
+      "difficulty": "advanced",
+      "prerequisites": ["go.interfaces", "go.functions"],
+      "description": "Type parameters for generic programming",
+      "xpValue": 25
+    }
+  },
+  "clusters": {
+    "basics": {
+      "name": "Go Basics",
+      "order": 1,
+      "concepts": ["go.variables", "go.types", "go.constants", "go.pointers", "go.functions", "go.multiple_returns", "go.named_returns", "go.methods", "go.value_vs_pointer_receiver"]
+    },
+    "data_structures": {
+      "name": "Data Structures",
+      "order": 2,
+      "concepts": ["go.slices", "go.maps", "go.structs", "go.slice_gotchas", "go.struct_embedding"]
+    },
+    "control_flow": {
+      "name": "Control Flow",
+      "order": 3,
+      "concepts": ["go.defer"]
+    },
+    "errors": {
+      "name": "Error Handling",
+      "order": 4,
+      "concepts": ["go.error_handling_basics", "go.error_wrapping", "go.sentinel_errors", "go.custom_errors", "go.errors_is_as", "go.panic_vs_error"]
+    },
+    "interfaces": {
+      "name": "Interfaces",
+      "order": 5,
+      "concepts": ["go.interfaces", "go.empty_interface", "go.interface_composition", "go.type_assertions"]
+    },
+    "concurrency": {
+      "name": "Concurrency",
+      "order": 6,
+      "concepts": ["go.goroutines", "go.channels", "go.select", "go.waitgroup", "go.mutex", "go.context", "go.deadlock_patterns"]
+    },
+    "packages": {
+      "name": "Packages & Modules",
+      "order": 7,
+      "concepts": ["go.packages", "go.exports", "go.init_function", "go.modules"]
+    },
+    "testing": {
+      "name": "Testing",
+      "order": 8,
+      "concepts": ["go.testing", "go.table_tests"]
+    },
+    "advanced": {
+      "name": "Advanced",
+      "order": 9,
+      "concepts": ["go.generics"]
+    }
+  }
+}

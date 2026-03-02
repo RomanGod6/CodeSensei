@@ -1,0 +1,218 @@
+{
+  "name": "codesensei",
+  "displayName": "CodeSensei",
+  "description": "Your AI Coding Mentor — Right Inside Your Editor. Passively observes your coding, infers what you're building, and teaches you through inline hints.",
+  "version": "0.1.0",
+  "publisher": "codesensei",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "mentor",
+    "learning",
+    "teaching",
+    "coding",
+    "education",
+    "AI",
+    "hints",
+    "beginner"
+  ],
+  "icon": "resources/icons/codesensei.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RomanGod6/CodeSensei"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeSensei.toggleActive",
+        "title": "CodeSensei: Toggle Active"
+      },
+      {
+        "command": "codeSensei.setApiKey",
+        "title": "CodeSensei: Set API Key"
+      },
+      {
+        "command": "codeSensei.setProjectGoal",
+        "title": "CodeSensei: Set Project Goal"
+      },
+      {
+        "command": "codeSensei.showProgress",
+        "title": "CodeSensei: Show Progress"
+      },
+      {
+        "command": "codeSensei.clearHints",
+        "title": "CodeSensei: Clear All Hints"
+      },
+      {
+        "command": "codeSensei.analyzeCurrentFile",
+        "title": "CodeSensei: Analyze Current File"
+      },
+      {
+        "command": "codeSensei.exportProgress",
+        "title": "CodeSensei: Export Progress"
+      },
+      {
+        "command": "codeSensei.importProgress",
+        "title": "CodeSensei: Import Progress"
+      },
+      {
+        "command": "codeSensei.toggleQuietMode",
+        "title": "CodeSensei: Toggle Quiet Mode"
+      }
+    ],
+    "configuration": {
+      "title": "CodeSensei",
+      "properties": {
+        "codeSensei.provider": {
+          "type": "string",
+          "default": "anthropic",
+          "enum": [
+            "anthropic",
+            "openai",
+            "ollama",
+            "custom"
+          ],
+          "description": "AI provider to use for code analysis"
+        },
+        "codeSensei.model": {
+          "type": "string",
+          "default": "",
+          "description": "Model to use (leave empty for provider default)"
+        },
+        "codeSensei.languages": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Languages to provide mentoring for (empty = auto-detect)"
+        },
+        "codeSensei.skillLevel": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "beginner",
+            "intermediate",
+            "advanced"
+          ],
+          "description": "Your coding skill level (auto = CodeSensei infers it)"
+        },
+        "codeSensei.trackingMode": {
+          "type": "string",
+          "default": "minimal",
+          "enum": [
+            "minimal",
+            "gamified"
+          ],
+          "description": "Progress tracking mode"
+        },
+        "codeSensei.triggers.onSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Analyze code when you save a file"
+        },
+        "codeSensei.triggers.onPause": {
+          "type": "boolean",
+          "default": true,
+          "description": "Analyze code when you pause typing"
+        },
+        "codeSensei.triggers.onPauseDuration": {
+          "type": "number",
+          "default": 8000,
+          "description": "How long to wait (ms) before analyzing on pause"
+        },
+        "codeSensei.triggers.onFunctionComplete": {
+          "type": "boolean",
+          "default": true,
+          "description": "Analyze when you finish writing a function"
+        },
+        "codeSensei.triggers.onError": {
+          "type": "boolean",
+          "default": true,
+          "description": "Analyze when errors are detected"
+        },
+        "codeSensei.maxHintsPerFile": {
+          "type": "number",
+          "default": 5,
+          "description": "Maximum hints to show per file"
+        },
+        "codeSensei.maxHintsPerSession": {
+          "type": "number",
+          "default": 20,
+          "description": "Maximum hints per session"
+        },
+        "codeSensei.hintCategories.performance": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show performance hints"
+        },
+        "codeSensei.hintCategories.concepts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show concept explanations"
+        },
+        "codeSensei.hintCategories.antiPatterns": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show anti-pattern warnings"
+        },
+        "codeSensei.hintCategories.idiomatic": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show idiomatic code suggestions"
+        },
+        "codeSensei.hintCategories.intentNudge": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show intent-based nudges"
+        },
+        "codeSensei.quietMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Suppress all hints temporarily"
+        },
+        "codeSensei.ollamaEndpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API endpoint for local model support"
+        },
+        "codeSensei.customEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Custom OpenAI-compatible API endpoint"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "lint": "eslint src --ext ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
+  }
+}

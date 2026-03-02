@@ -1,0 +1,380 @@
+{
+  "language": "typescript",
+  "concepts": {
+    "js.variables": {
+      "name": "Variables (let, const, var)",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": [],
+      "description": "Variable declarations and block scoping",
+      "xpValue": 5
+    },
+    "js.let_const_var": {
+      "name": "let vs const vs var",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["js.variables"],
+      "description": "Scoping rules and hoisting differences",
+      "xpValue": 10
+    },
+    "js.data_types": {
+      "name": "Data Types",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["js.variables"],
+      "description": "Primitives, objects, and typeof quirks",
+      "xpValue": 5
+    },
+    "js.strict_equality": {
+      "name": "Strict Equality (===)",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["js.data_types"],
+      "description": "Why === is preferred over == in JavaScript",
+      "xpValue": 10
+    },
+    "js.template_literals": {
+      "name": "Template Literals",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["js.data_types"],
+      "description": "String interpolation with backticks",
+      "xpValue": 5
+    },
+    "js.destructuring": {
+      "name": "Destructuring",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["js.variables"],
+      "description": "Extracting values from objects and arrays",
+      "xpValue": 10
+    },
+    "js.spread_rest": {
+      "name": "Spread & Rest Operators",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["js.destructuring"],
+      "description": "... for spreading and collecting values",
+      "xpValue": 10
+    },
+    "js.optional_chaining": {
+      "name": "Optional Chaining",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["js.data_types"],
+      "description": "Safe property access with ?.",
+      "xpValue": 10
+    },
+    "js.nullish_coalescing": {
+      "name": "Nullish Coalescing",
+      "cluster": "basics",
+      "difficulty": "beginner",
+      "prerequisites": ["js.data_types"],
+      "description": "Default values with ?? operator",
+      "xpValue": 10
+    },
+    "js.functions": {
+      "name": "Functions",
+      "cluster": "functions",
+      "difficulty": "beginner",
+      "prerequisites": ["js.variables"],
+      "description": "Function declarations, expressions, and arrow functions",
+      "xpValue": 5
+    },
+    "js.arrow_functions": {
+      "name": "Arrow Functions",
+      "cluster": "functions",
+      "difficulty": "beginner",
+      "prerequisites": ["js.functions"],
+      "description": "Concise syntax and lexical this binding",
+      "xpValue": 10
+    },
+    "js.closures": {
+      "name": "Closures",
+      "cluster": "functions",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.functions"],
+      "description": "Functions that remember their scope",
+      "xpValue": 20
+    },
+    "js.this_binding": {
+      "name": "This Binding",
+      "cluster": "functions",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.functions", "js.arrow_functions"],
+      "description": "How 'this' works in different contexts",
+      "xpValue": 20
+    },
+    "js.higher_order_functions": {
+      "name": "Higher-Order Functions",
+      "cluster": "functions",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.functions", "js.arrow_functions"],
+      "description": "Functions that take or return functions",
+      "xpValue": 15
+    },
+    "js.array_methods": {
+      "name": "Array Methods",
+      "cluster": "data_structures",
+      "difficulty": "beginner",
+      "prerequisites": ["js.variables"],
+      "description": "map, filter, reduce, find, and more",
+      "xpValue": 10
+    },
+    "js.map_set": {
+      "name": "Map & Set",
+      "cluster": "data_structures",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.array_methods"],
+      "description": "Built-in Map and Set collections",
+      "xpValue": 15
+    },
+    "js.object_methods": {
+      "name": "Object Methods",
+      "cluster": "data_structures",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.data_types"],
+      "description": "Object.keys, values, entries, assign, freeze",
+      "xpValue": 10
+    },
+    "js.callbacks": {
+      "name": "Callbacks",
+      "cluster": "async",
+      "difficulty": "beginner",
+      "prerequisites": ["js.functions"],
+      "description": "Passing functions as arguments for async work",
+      "xpValue": 10
+    },
+    "js.promises": {
+      "name": "Promises",
+      "cluster": "async",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.callbacks"],
+      "description": "Handling async operations with .then() and .catch()",
+      "xpValue": 20
+    },
+    "js.async_await": {
+      "name": "Async/Await",
+      "cluster": "async",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.promises"],
+      "description": "Syntactic sugar for promises",
+      "xpValue": 15
+    },
+    "js.promise_all": {
+      "name": "Promise.all & Promise.allSettled",
+      "cluster": "async",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.promises"],
+      "description": "Running promises concurrently",
+      "xpValue": 15
+    },
+    "js.async_patterns": {
+      "name": "Async Patterns",
+      "cluster": "async",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.async_await"],
+      "description": "Common patterns for async code and error handling",
+      "xpValue": 20
+    },
+    "js.event_loop": {
+      "name": "Event Loop",
+      "cluster": "async",
+      "difficulty": "advanced",
+      "prerequisites": ["js.promises"],
+      "description": "How JavaScript processes async tasks",
+      "xpValue": 25
+    },
+    "js.modules_esm": {
+      "name": "ES Modules",
+      "cluster": "modules",
+      "difficulty": "beginner",
+      "prerequisites": ["js.functions"],
+      "description": "import/export syntax for modular code",
+      "xpValue": 10
+    },
+    "js.modules_cjs": {
+      "name": "CommonJS Modules",
+      "cluster": "modules",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.modules_esm"],
+      "description": "require/module.exports and differences from ESM",
+      "xpValue": 10
+    },
+    "js.classes": {
+      "name": "Classes",
+      "cluster": "oop",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.functions"],
+      "description": "Class syntax as syntactic sugar over prototypes",
+      "xpValue": 15
+    },
+    "js.prototypes": {
+      "name": "Prototypes",
+      "cluster": "oop",
+      "difficulty": "advanced",
+      "prerequisites": ["js.classes"],
+      "description": "The prototype chain underlying JavaScript objects",
+      "xpValue": 25
+    },
+    "js.proper_logging": {
+      "name": "Proper Logging",
+      "cluster": "best_practices",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.functions"],
+      "description": "Using structured logging instead of console.log",
+      "xpValue": 10
+    },
+    "js.error_handling": {
+      "name": "Error Handling",
+      "cluster": "best_practices",
+      "difficulty": "intermediate",
+      "prerequisites": ["js.functions"],
+      "description": "try/catch, custom errors, and error propagation",
+      "xpValue": 15
+    },
+    "ts.basic_types": {
+      "name": "TypeScript Basic Types",
+      "cluster": "typescript",
+      "difficulty": "beginner",
+      "prerequisites": ["js.data_types"],
+      "description": "Type annotations for primitives and objects",
+      "xpValue": 10
+    },
+    "ts.interfaces": {
+      "name": "Interfaces",
+      "cluster": "typescript",
+      "difficulty": "intermediate",
+      "prerequisites": ["ts.basic_types"],
+      "description": "Defining object shapes with interfaces",
+      "xpValue": 15
+    },
+    "ts.type_aliases": {
+      "name": "Type Aliases",
+      "cluster": "typescript",
+      "difficulty": "intermediate",
+      "prerequisites": ["ts.basic_types"],
+      "description": "Creating custom type names with type keyword",
+      "xpValue": 10
+    },
+    "ts.union_types": {
+      "name": "Union Types",
+      "cluster": "typescript",
+      "difficulty": "intermediate",
+      "prerequisites": ["ts.basic_types"],
+      "description": "Values that can be one of several types",
+      "xpValue": 15
+    },
+    "ts.generics": {
+      "name": "Generics",
+      "cluster": "typescript",
+      "difficulty": "intermediate",
+      "prerequisites": ["ts.interfaces", "js.functions"],
+      "description": "Reusable type-safe components",
+      "xpValue": 20
+    },
+    "ts.type_narrowing": {
+      "name": "Type Narrowing",
+      "cluster": "typescript",
+      "difficulty": "intermediate",
+      "prerequisites": ["ts.union_types"],
+      "description": "Type guards and discriminated unions",
+      "xpValue": 20
+    },
+    "ts.utility_types": {
+      "name": "Utility Types",
+      "cluster": "typescript",
+      "difficulty": "intermediate",
+      "prerequisites": ["ts.generics"],
+      "description": "Partial, Required, Pick, Omit, Record, and more",
+      "xpValue": 20
+    },
+    "ts.avoid_any": {
+      "name": "Avoiding 'any'",
+      "cluster": "typescript",
+      "difficulty": "beginner",
+      "prerequisites": ["ts.basic_types"],
+      "description": "Why 'any' defeats TypeScript's purpose and alternatives",
+      "xpValue": 10
+    },
+    "ts.enums_vs_const": {
+      "name": "Enums vs Const Objects",
+      "cluster": "typescript",
+      "difficulty": "intermediate",
+      "prerequisites": ["ts.basic_types"],
+      "description": "Alternatives to enums using as const",
+      "xpValue": 15
+    },
+    "ts.mapped_types": {
+      "name": "Mapped Types",
+      "cluster": "typescript_advanced",
+      "difficulty": "advanced",
+      "prerequisites": ["ts.generics"],
+      "description": "Transforming types programmatically",
+      "xpValue": 25
+    },
+    "ts.conditional_types": {
+      "name": "Conditional Types",
+      "cluster": "typescript_advanced",
+      "difficulty": "advanced",
+      "prerequisites": ["ts.generics"],
+      "description": "Types that depend on conditions",
+      "xpValue": 25
+    },
+    "ts.template_literal_types": {
+      "name": "Template Literal Types",
+      "cluster": "typescript_advanced",
+      "difficulty": "advanced",
+      "prerequisites": ["ts.type_aliases"],
+      "description": "String manipulation at the type level",
+      "xpValue": 25
+    }
+  },
+  "clusters": {
+    "basics": {
+      "name": "JavaScript Basics",
+      "order": 1,
+      "concepts": ["js.variables", "js.let_const_var", "js.data_types", "js.strict_equality", "js.template_literals", "js.destructuring", "js.spread_rest", "js.optional_chaining", "js.nullish_coalescing"]
+    },
+    "functions": {
+      "name": "Functions",
+      "order": 2,
+      "concepts": ["js.functions", "js.arrow_functions", "js.closures", "js.this_binding", "js.higher_order_functions"]
+    },
+    "data_structures": {
+      "name": "Data Structures",
+      "order": 3,
+      "concepts": ["js.array_methods", "js.map_set", "js.object_methods"]
+    },
+    "async": {
+      "name": "Async Programming",
+      "order": 4,
+      "concepts": ["js.callbacks", "js.promises", "js.async_await", "js.promise_all", "js.async_patterns", "js.event_loop"]
+    },
+    "modules": {
+      "name": "Modules",
+      "order": 5,
+      "concepts": ["js.modules_esm", "js.modules_cjs"]
+    },
+    "oop": {
+      "name": "Object-Oriented",
+      "order": 6,
+      "concepts": ["js.classes", "js.prototypes"]
+    },
+    "best_practices": {
+      "name": "Best Practices",
+      "order": 7,
+      "concepts": ["js.proper_logging", "js.error_handling"]
+    },
+    "typescript": {
+      "name": "TypeScript",
+      "order": 8,
+      "concepts": ["ts.basic_types", "ts.interfaces", "ts.type_aliases", "ts.union_types", "ts.generics", "ts.type_narrowing", "ts.utility_types", "ts.avoid_any", "ts.enums_vs_const"]
+    },
+    "typescript_advanced": {
+      "name": "TypeScript Advanced",
+      "order": 9,
+      "concepts": ["ts.mapped_types", "ts.conditional_types", "ts.template_literal_types"]
+    }
+  }
+}
